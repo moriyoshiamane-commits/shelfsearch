@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社訓（朝礼唱和用）</title>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: #f5f7fa;
+      color: #222;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .back-btn {
+      text-decoration: none;
+      background: #6c757d;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .day-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .day-btn {
+      flex: 1;
+      padding: 10px 4px;
+      border: 1px solid #3b71ca;
+      background: #fff;
+      color: #3b71ca;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .day-btn.active {
+      background: #3b71ca;
+      color: #fff;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 24px 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .day-title {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+    .theme {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1a4fa0;
+      margin: 0 0 20px 0;
+      border-bottom: 2px solid #3b71ca;
+      padding-bottom: 8px;
+    }
+    .verse {
+      font-size: 20px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .verse:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="index.html" class="back-btn">← メニューへ戻る</a>
+      <span id="today-label" style="font-size:14px; color:#555;"></span>
+    </div>
+
+    <div class="day-tabs" id="tabs">
+      <button class="day-btn" data-day="1">月</button>
+      <button class="day-btn" data-day="2">火</button>
+      <button class="day-btn" data-day="3">水</button>
+      <button class="day-btn" data-day="4">木</button>
+      <button class="day-btn" data-day="5">金</button>
+    </div>
+
+    <div class="card">
+      <div class="day-title" id="day-name"></div>
+      <h1 class="theme" id="theme-title"></h1>
+      <div id="verses"></div>
+    </div>
+  </div>
+
+  <script>
+    const shakunData = {
+      1: {
+        day: "月曜日",
+        theme: "「人間」",
+        verses: [
+          "一、そこになくてはならない人となりましょう それが人間としての最大の生甲斐となります",
+          "一、自己の修養につとめ 環境の変化に対処できる人間となりましょう"
+        ]
+      },
+      2: {
+        day: "火曜日",
+        theme: "「親和」",
+        verses: [
+          "一、お互の人格を尊重し 他人の立場を理解することにより人と人との和が生れます",
+          "一、権利を主張する前に 自己の義務を果し よき社会人となりましょう"
+        ]
+      },
+      3: {
+        day: "水曜日",
+        theme: "「進歩」",
+        verses: [
+          "一、自分の考えも良いが より良き考えが他人の頭にあり 創意と工夫は進歩を生みます",
+          "一、困難をさけることは自分を弱者にする 困難に進んで取組み 最後まで成し遂げましょう"
+        ]
+      },
+      4: {
+        day: "木曜日",
+        theme: "「協力」",
+        verses: [
+          "一、お互に手をとりあって最善の方法を考え 企業の繁栄とみんなの幸福の増進に協力しましょう",
+          "一、各人が自己の立場を認識し 何をなすべきかを考えましょう"
+        ]
+      },
+      5: {
+        day: "金曜日",
+        theme: "「愛社」「信用」",
+        verses: [
+          "一、愛社とは 各人が何をなすべきかによって決定されるものである",
+          "一、誠意を日々に積重ね 信用を得ることにつとめましょう",
+          "一、信用こそわれわれの財産であり 物も金もそこから生れます"
+        ]
+      }
+    };
+
+    function render(dayNum) {
+      const data = shakunData[dayNum] || shakunData[1];
+      document.getElementById("day-name").textContent = data.day + "の社訓";
+      document.getElementById("theme-title").textContent = data.theme;
+
+      const versesEl = document.getElementById("verses");
+      versesEl.innerHTML = data.verses.map(v => `<p class="verse">${v}</p>`).join("");
+
+      document.querySelectorAll(".day-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.day) === dayNum);
+      });
+    }
+
+    document.querySelectorAll(".day-btn").forEach(btn => {
+      btn.addEventListener("click", () => render(Number(btn.dataset.day)));
+    });
+
+    // 本日の曜日を自動判定（土日など平日以外は月曜を表示）
+    const now = new Date();
+    const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
+    document.getElementById("today-label").textContent =
+      `${now.getMonth() + 1}月${now.getDate()}日（${dayNames[now.getDay()]}）`;
+
+    const today = now.getDay();
+    render((today >= 1 && today <= 5) ? today : 1);
+  </script>
+</body>
+</html>
