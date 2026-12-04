@@ -22,7 +22,58 @@ body {
   font-weight: bold;
   text-decoration: none;
   border-radius: 6px;
+  border: none;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
   box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.menu-button:hover {
+  opacity: 0.95;
+}
+
+/* 荷物追跡ボタンを押したときに出る3社選択エリア */
+#tracking-panel {
+  display: none;
+  max-width: 320px;
+  margin-top: -4px;
+  margin-bottom: 12px;
+  padding: 10px;
+  background-color: #f4f7fc;
+  border: 1px solid #c5d3eb;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+#tracking-panel p {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.carrier-button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  color: #2b54a8;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: left;
+  border: 1px solid #5b8de3;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.carrier-button:last-child {
+  margin-bottom: 0;
+}
+
+.carrier-button:hover {
+  background-color: #e6eefc;
 }
 </style>
 </head>
@@ -42,6 +93,16 @@ body {
 
 <a href="YamatoSearch.html" class="menu-button">ヤマト運輸</a>
 
+<!-- 今回追加：荷物追跡ボタン＆3社選択 -->
+<button type="button" id="tracking-toggle-btn" class="menu-button">荷物追跡 ▾</button>
+
+<div id="tracking-panel">
+  <p>運送会社を選択してください</p>
+  <button type="button" class="carrier-button" onclick="openCarrier('yamato')">ヤマト運輸</button>
+  <button type="button" class="carrier-button" onclick="openCarrier('sagawa')">佐川急便</button>
+  <button type="button" class="carrier-button" onclick="openCarrier('ssx')">セイノースーパーエクスプレス</button>
+</div>
+
 <!-- ★追加（ここだけ） -->
 <a href="LoanPartsSearch.html" class="menu-button">貸出部品検索</a>
 
@@ -49,6 +110,27 @@ body {
 
 <!-- 今回追加 -->
 <a href="shakun.html" class="menu-button">社訓（朝礼唱和）</a>
+
+<script>
+document.getElementById('tracking-toggle-btn').addEventListener('click', function () {
+  const panel = document.getElementById('tracking-panel');
+  const isOpen = panel.style.display === 'block';
+  panel.style.display = isOpen ? 'none' : 'block';
+  this.textContent = isOpen ? '荷物追跡 ▾' : '荷物追跡 ▴';
+});
+
+function openCarrier(carrier) {
+  const urls = {
+    yamato: 'https://toi.kuronekoyamato.co.jp/cgi-bin/tneko',
+    sagawa: 'https://k2k.sagawa-exp.co.jp/p/sagawa/web/okurijoinput.jsp',
+    ssx: 'https://inquire.trc.ssx.seino.co.jp/inquire/main.jsp'
+  };
+
+  if (urls[carrier]) {
+    window.open(urls[carrier], '_blank', 'noopener,noreferrer');
+  }
+}
+</script>
 
 </body>
 </html>
